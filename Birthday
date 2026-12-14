@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Late Birthday ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #fff0f5;
+  color: #775365;
+  font-family: 'Quicksand', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 430px;
+  text-align: center;
+}
+
+.page {
+  display: none;
+  animation: fadeIn .7s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  margin: 18px 0;
+}
+
+h1 { font-size: 29px; }
+h2 { font-size: 25px; }
+
+p {
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 15px 0;
+}
+
+button {
+  background: #e99ab8;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 28px;
+  margin: 12px 5px;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #d97fa4;
+}
+
+.no {
+  background: #c4a8b7;
+}
+
+.illustration {
+  font-size: 85px;
+  margin: 20px;
+  animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+.envelope {
+  width: 170px;
+  height: 110px;
+  background: #f4a8c2;
+  margin: 40px auto;
+  border-radius: 8px;
+  position: relative;
+  cursor: pointer;
+}
+
+.envelope:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 85px solid transparent;
+  border-right: 85px solid transparent;
+  border-top: 65px solid #e987aa;
+}
+
+.envelope:after {
+  content: '♥';
+  color: white;
+  font-size: 30px;
+  position: absolute;
+  top: 50px;
+  left: 70px;
+}
+
+.paper {
+  background: #fffaf4;
+  border: 1px solid #f3d9df;
+  border-radius: 12px;
+  padding: 28px 22px;
+  box-shadow: 0 10px 30px #bc8da522;
+  text-align: left;
+}
+
+.paper h2 {
+  text-align: center;
+  color: #b76d8a;
+}
+
+.paper p {
+  color: #806777;
+}
+
+.signature {
+  text-align: right;
+  font-style: italic;
+  font-size: 18px;
+  margin-top: 20px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  color: #efa6c0;
+  animation: rise 7s linear;
+  pointer-events: none;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<section id="intro" class="page active">
+  <div class="illustration">🐱🎀🐰</div>
+  <h1>I made dis just for you, Miles. ;]</h1>
+  <p>Click the next button!</p>
+  <button onclick="showPage('envelopePage')">Next</button>
+</section>
+
+<section id="envelopePage" class="page">
+  <div class="illustration">💌</div>
+  <h2>Do you want to open it?</h2>
+  <div>
+    <button onclick="showPage('letter')">Open it</button>
+    <button class="no" onclick="showPage('crying')">No ty</button>
+  </div>
+</section>
+
+<section id="crying" class="page">
+  <div class="illustration">🥺💧</div>
+  <h2>Wanna try again?</h2>
+  <button onclick="showPage('envelopePage')">Alrigt</button>
+</section>
+
+<section id="letter" class="page">
+  <div class="paper">
+    <div class="illustration">🌷</div>
+    <h2>Happy late birthday, Miles.</h2>
+    <p>
+      I know this is a little late, but I still
+      wanted to take a moment to wish you all
+      the happiness you deserve.
+    </p>
+    <p>
+      I hope your birthday was filled with
+      laughter, love, and beautiful moments
+      that made you smile.
+    </p>
+    <p>
+      I'm genuinely happy that I got the chance
+      to know you. Meeting someone like you
+      has been one of those unexpected things
+      that quietly make life a little brighter.
+    </p>
+    <p>
+      Thank you for being someone I'm grateful
+      to have met. I sincerely hope this year
+      brings you unforgettable memories,
+      good health, and genuine happiness.
+    </p>
+    <p>
+      And.. between seas, galaxies, and countless
+      stars, I'm glad our paths crossed in this
+      little universe.
+    </p>
+    <div class="signature">With love, ♡</div>
+  </div>
+  <button onclick="restart()">Start Over ♥</button>
+</section>
+
+</div>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function restart() {
+  showPage('intro');
+}
+
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerHTML = '♥';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = (12 + Math.random() * 15) + 'px';
+  heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 900);
+</script>
+
+</body>
+</html>
